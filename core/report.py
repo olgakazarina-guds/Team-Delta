@@ -9,9 +9,10 @@ from __future__ import annotations
 
 import html
 import json
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from typing import Any
 
+from core.quality import run_quality_checks, summarize
 from domain.entities import ContentNode, Course
 
 
@@ -55,9 +56,16 @@ def build_report_data(
     job: dict[str, Any],
     course: Course,
     report_items: Iterable[Any],
+    check_links: bool = False,
+    fetch_status: Callable[[str], int | None] | None = None,
 ) -> dict[str, Any]:
     """Return a stable, JSON-serializable report document."""
     items = _report_items(report_items)
+
+    quality_findings = run_quality_checks(
+        course, check_links=check_links, fetch_status=fetch_status
+    )
+
     return {
         "schema_version": 2,
         "job_id": job_id,
@@ -89,6 +97,10 @@ def build_report_data(
         "unsupported_features": _unsupported_features(items),
         "validation": items,
         "integrity_errors": course.integrity_errors(),
+        "accessibility": {
+            "summary": summarize(quality_findings),
+            "findings": [f.model_dump(mode="json") for f in quality_findings],
+        },
     }
 
 
@@ -97,10 +109,14 @@ def render_json_report(
     job: dict[str, Any],
     course: Course,
     report_items: Iterable[Any],
+    check_links: bool = False,
+    fetch_status: Callable[[str], int | None] | None = None,
 ) -> str:
     """Render the report as deterministic, human-readable JSON."""
     return json.dumps(
-        build_report_data(job_id, job, course, report_items),
+        build_report_data(
+            job_id, job, course, report_items, check_links=check_links, fetch_status=fetch_status
+        ),
         indent=2,
         ensure_ascii=False,
         default=str,
@@ -112,9 +128,13 @@ def render_html_report(
     job: dict[str, Any],
     course: Course,
     report_items: Iterable[Any],
+    check_links: bool = False,
+    fetch_status: Callable[[str], int | None] | None = None,
 ) -> str:
     """Render a self-contained HTML report with all untrusted text escaped."""
-    data = build_report_data(job_id, job, course, report_items)
+    data = build_report_data(
+        job_id, job, course, report_items, check_links=check_links, fetch_status=fetch_status
+    )
 
     def e(value: Any) -> str:
         return html.escape(str(value if value is not None else ""), quote=True)
@@ -178,6 +198,23 @@ def render_html_report(
         or "<li>No integrity errors.</li>"
     )
 
+    # Build the Accessibility & Content Quality section — each value is HTML-escaped
+    a11y = data["accessibility"]
+    counts = a11y["summary"]["by_severity"]
+    a11y_summary = f"{counts['warning']} warnings, {counts['error']} errors, {counts['info']} info"
+    a11y_rows = (
+        "\n".join(
+            f'<tr class="{e(finding["severity"])}"><td>{e(finding["severity"])}</td>'
+            f"<td>{e(finding['code'])}</td>"
+            f"<td>{e(finding['message'])}</td>"
+            f"<td><code>{e(finding['source_object']['kind'])}: "
+            f"{e(finding['source_object']['id'])}</code></td>"
+            f"<td>{e(finding['recommendation'])}</td></tr>"
+            for finding in a11y["findings"]
+        )
+        or '<tr><td colspan="5">No accessibility findings.</td></tr>'
+    )
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -218,6 +255,13 @@ def render_html_report(
     <table>
         <tr><th>Severity</th><th>Code</th><th>Message</th></tr>
 {chr(10).join(note_rows)}
+    </table>
+     <h2>Accessibility &amp; Content Quality</h2>
+    <p>{e(a11y_summary)}</p>
+    <table>
+        <tr><th>Severity</th><th>Code</th><th>Message</th><th>Location (ID)</th>
+            <th>Recommendation</th></tr>
+{a11y_rows}
     </table>
     <h2>Integrity Checks</h2>
     <ul>
