@@ -4,9 +4,9 @@
 
 | Field | Value |
 | --- | --- |
-| Document version | 2.4 |
+| Document version | 2.5 |
 | Status | Draft for approval |
-| Date | 2026-11-22 |
+| Date | 2026-12-03 |
 | Owner | Team Delta |
 | Approver | TBD |
 | Repository | `olgakazarina-guds/Team-Delta` |
@@ -26,7 +26,7 @@ This plan covers the production-readiness release: a self-hosted CLI and web pil
 
 ## 2. Current baseline
 
-Status as of 2026-11-22.
+Status as of 2026-12-03.
 
 | Area | Status | Evidence | Remaining work |
 | --- | --- | --- | --- |
@@ -34,11 +34,11 @@ Status as of 2026-11-22.
 | Packaging and configuration | Complete | `uv build` succeeds; clean-venv wheel install works; `lms-converter --version` works outside the repository; centralized `Settings` added in `5729227`; tag-driven release workflow with version/changelog checks, release artifacts, checksums, and CI artifact retention added in `.github/workflows/release.yml`, `scripts/check_release.py`, and `docs/RELEASING.md` | — |
 | Security and input controls | Complete | Committed in `235b2f5`; bounded uploads, archive and XML limits, output containment, production auth, owner-scoped jobs, and sanitized UI errors; PR-11 adds a digest-pinned non-root container, hash-locked runtime dependencies, SBOM generation, and CI container smoke checks | Add image vulnerability scanning |
 | Persistence | Complete | SQLite job records, lifecycle states, owner field, and `PRAGMA user_version` schema migrations exist; PR-05 removed DDL from repository reads; PR-06 adds configurable retention cleanup with dry-run mode; PR-10 adds a backup/restore integration drill | — |
-| Migration fidelity | Complete | Canonical model, Moodle/Open edX adapters, validation notes, JSON/HTML reports, and the synthetic golden corpus exist; the manually certified format matrix and `docs/certification-scorecard.json` publish 39 verified features, 33 transformed plus 6 native, and 18 lost/expected gaps | — |
+| Migration fidelity | Complete | Canonical model, Moodle/Open edX adapters, validation notes, JSON/HTML reports, and the synthetic golden corpus exist; the certified format matrix and `docs/certification-scorecard.json` publish 39 verified features, 33 transformed plus 6 native, and 18 lost/expected gaps | — |
 | Testing and CI | Complete | First clean-checkout CI run passed all jobs at `15ddef5` (quality, tests on 3.12 and 3.13, package build/install/smoke); the full test suite with an 80% coverage floor is enforced; ruff, mypy, bandit, and pip-audit gates run in CI; PR-11 adds container build, non-root, CLI smoke, web health, and SBOM generation/validation checks; PR-10 adds the backup/restore drill and the format-matrix checks extend the golden suite | Add nightly performance and fuzz layers |
 | Operations | Partial | PR-11 adds a hardened Dockerfile, Compose deployment, health checks, resource limits, log rotation, and a deployment guide; PR-10 adds backup, restore, rollback, retention, and incident procedures plus an automated recovery drill | Add metrics and alerting; schedule and verify production backups |
 | Documentation | Complete | README, security policy, contribution guide, changelog, license, release checklist, container deployment guide, architecture reference, operator runbook, format matrix, certification guide, and machine-readable certification scorecard exist | — |
-| Real-LMS certification | Partial | Moodle 5.3.1 and Open edX Verawood.2 environments import and re-export generated packages; two consecutive manual `all` runs `44935886680` and `44937445755` passed at `8e993d3`, verifying 17/23 Moodle and 22/34 Open edX features with 18 lost/expected gaps | Run two consecutive scheduled nightly `all` runs before the release gate |
+| Real-LMS certification | Complete | Moodle 5.3.1 and Open edX Verawood.2 environments import and re-export generated packages; eleven consecutive scheduled `all` runs passed at `55a712b` between 2026-11-22 and 2026-12-03, verifying 17/23 Moodle and 22/34 Open edX features with 18 lost/expected gaps | — |
 
 ## 3. Objectives and success criteria
 

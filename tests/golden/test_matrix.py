@@ -121,16 +121,26 @@ def test_certification_scorecard_matches_format_matrix():
     scorecard = json.loads(
         (REPO_ROOT / "docs" / "certification-scorecard.json").read_text(encoding="utf-8")
     )
-    assert scorecard["status"] == MATRIX["status"] == "manual_certified"
-    assert scorecard["certification_type"] == MATRIX["certification_type"] == "manual"
-    assert scorecard["release_gate"] == MATRIX["release_gate"] == "pending_scheduled_runs"
+    assert scorecard["status"] == MATRIX["status"] == "certified"
+    assert scorecard["certification_type"] == MATRIX["certification_type"] == "scheduled"
+    assert scorecard["release_gate"] == MATRIX["release_gate"] == "passed"
     assert scorecard["matrix_version"] == MATRIX["matrix_version"]
     assert len(scorecard["manual_green_all_runs"]) >= 2
     assert all(
         run["trigger"] == "workflow_dispatch" and run["conclusion"] == "success"
         for run in scorecard["manual_green_all_runs"]
     )
-    assert scorecard["scheduled_green_all_runs"] == []
+    assert len(scorecard["scheduled_green_all_runs"]) >= 2
+    assert all(
+        run["trigger"] == "schedule"
+        and run["conclusion"] == "success"
+        and run["moodle_verified"] == scorecard["targets"]["moodle"]["verified"]
+        and run["openedx_verified"] == scorecard["targets"]["openedx"]["verified"]
+        for run in scorecard["scheduled_green_all_runs"]
+    )
+    assert len({run["run_id"] for run in scorecard["scheduled_green_all_runs"]}) == len(
+        scorecard["scheduled_green_all_runs"]
+    )
 
     for target, import_check in (
         ("moodle", "moodle:restore"),

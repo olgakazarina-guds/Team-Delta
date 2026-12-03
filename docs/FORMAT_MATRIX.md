@@ -5,8 +5,8 @@
 | Field | Value |
 | --- | --- |
 | Matrix version | 1 |
-| Status | Manual certification passed; scheduled release gate pending |
-| Date | 2026-11-22 |
+| Status | Certified against pinned targets; scheduled release gate passed |
+| Date | 2026-12-03 |
 | Machine-readable source | `tests/fixtures/golden/format-matrix.json` |
 | Certification scorecard | `docs/certification-scorecard.json` |
 | Certification plan | `docs/production-readiness-plan.md` |
@@ -18,12 +18,13 @@
 | Moodle | 5.3 LTS (pin 5.3.1 in the harness) | PHP 8.4 and MariaDB 11.4 |
 | Open edX | Verawood (Verawood.2) | Tutor 22.0.4 |
 
-The import checks below pass against the pinned environments in two consecutive
-manual `all` runs at commit `8e993d3`: Moodle verified 17 of 23 features with 6
-lost/expected gaps; Open edX verified 22 of 34 features with 12 lost/expected
-gaps. The aggregate scorecard is 39 verified features, 33 transformed plus 6
-native, and 18 lost/expected gaps. Two consecutive scheduled nightly runs are
-still required before this becomes a release gate.
+The import checks below pass against the pinned environments in eleven
+consecutive scheduled `all` runs at main commit `55a712b` between 2026-11-22 and
+2026-12-03: Moodle verified 17 of 23 features with 6 lost/expected gaps; Open edX
+verified 22 of 34 features with 12 lost/expected gaps. The aggregate scorecard is
+39 verified features, 33 transformed plus 6 native, and 18 lost/expected gaps.
+The scheduled release gate is satisfied; any code, adapter, or pinned-patch
+change requires new runs.
 
 ## Status definitions
 
@@ -137,10 +138,9 @@ exporter, not proof that a live LMS import succeeds.
 | `security.xml.malformed` | Malformed XML is rejected. | control | - | `invalid/xml-malformed` | - |
 | `security.xml.size_limit` | XML document size exceeds the configured limit and is rejected. | control | - | `invalid/xml-size-limit` | - |
 
-## Known gaps after manual certification
+## Known gaps after scheduled certification
 
-- Manual certification is green for the committed matrix; two consecutive
-  scheduled nightly `all` runs are still required for the release gate.
+- Scheduled certification is green for the committed matrix at `55a712b`.
 - Any change to a feature status, target adapter, or pinned LMS patch requires
   new runs.
 - Some transformed features are certified by presence or count checks rather
