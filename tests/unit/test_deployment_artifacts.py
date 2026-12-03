@@ -24,6 +24,46 @@ def test_dockerfile_pins_base_image_and_runs_unprivileged():
     assert ":latest" not in dockerfile
 
 
+def test_dockerfile_applies_debian_security_updates():
+    dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
+
+    assert "apt-get update" in dockerfile
+    assert "apt-get upgrade -y" in dockerfile
+    assert "rm -rf /var/lib/apt/lists/*" in dockerfile
+    assert dockerfile.index("apt-get upgrade -y") < dockerfile.index("USER 10001:10001")
+
+
+def test_container_images_are_scanned_for_fixed_high_and_critical_vulnerabilities():
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    release = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+
+    for workflow in (ci, release):
+        assert "aquasecurity/trivy-action@v0.36.0" in workflow
+        assert "version: v0.77.0" in workflow
+        assert "scanners: vuln" in workflow
+        assert "vuln-type: os,library" in workflow
+        assert "severity: HIGH,CRITICAL" in workflow
+        assert "ignore-unfixed: true" in workflow
+        assert 'exit-code: "1"' in workflow
+        assert "trivyignores: .trivyignore.yaml" in workflow
+
+    assert "image-ref: lms-converter:ci" in ci
+    assert "image-ref: lms-converter:${{ steps.tag.outputs.value }}" in release
+    assert release.index("Scan the release image") < release.index("Generate checksums")
+
+
+def test_image_scan_exception_policy_is_documented():
+    exceptions = (ROOT / ".trivyignore.yaml").read_text(encoding="utf-8")
+    security = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
+
+    assert "vulnerabilities: []" in exceptions
+    assert "Trivy" in security
+    assert "HIGH" in security
+    assert "CRITICAL" in security
+    assert ".trivyignore.yaml" in security
+    assert "expired_at" in security
+
+
 def test_compose_applies_runtime_hardening():
     compose = (ROOT / "compose.yaml").read_text(encoding="utf-8")
 

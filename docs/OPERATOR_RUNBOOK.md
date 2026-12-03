@@ -94,8 +94,11 @@ curl --fail --silent --show-error http://127.0.0.1:8501/_stcore/health
    small inspect/migrate smoke test succeeds.
 6. Run cleanup in dry-run mode and review the counts before applying it.
 
-`--pull` does not change the pinned base digest. Update the digest in the
-`Dockerfile` when applying base-image security updates.
+`--pull` does not change the pinned base digest. The runtime build applies the
+current Debian bookworm security updates; use `docker compose build --pull
+--no-cache` when you need to refresh those packages on an existing Docker host,
+and update the digest in the `Dockerfile` when the upstream base image is
+rebuilt.
 
 ## Backup
 

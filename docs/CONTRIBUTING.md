@@ -71,9 +71,10 @@ docker build --pull -t lms-converter:local .
 - Do not add comments that restate the code. Explain non-obvious decisions only.
 
 CI enforces `ruff` lint and formatting, `mypy`, `bandit`, `pip-audit`, the test
-suite with an 80% coverage floor, a clean wheel build/install, and a hardened
-container build/smoke test. It also publishes a CycloneDX SBOM artifact. Run the
-same commands locally before opening a pull request.
+suite with an 80% coverage floor, a clean wheel build/install, a hardened
+container build/smoke test, and a blocking Trivy scan for fixed `HIGH` and
+`CRITICAL` image vulnerabilities. It also publishes a CycloneDX SBOM artifact.
+Run the same commands locally before opening a pull request.
 
 ## Test data and privacy
 

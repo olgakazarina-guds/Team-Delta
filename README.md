@@ -20,7 +20,7 @@ LMS Converter parses course packages, maps them to a canonical course model, val
 ## Architecture and operations
 
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): runtime components, pipeline, module map, trust boundaries, and extension points.
-- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md): hardened container deployment, proxy authentication, upgrades, and SBOM checks.
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md): hardened container deployment, proxy authentication, upgrades, SBOM checks, and image vulnerability scanning.
 - [`docs/OPERATOR_RUNBOOK.md`](docs/OPERATOR_RUNBOOK.md): health checks, backup, restore, rollback, retention, troubleshooting, and the recovery drill.
 - [`docs/FORMAT_MATRIX.md`](docs/FORMAT_MATRIX.md): feature status, import checks, evidence, and known certification gaps.
 - [`docs/certification-scorecard.json`](docs/certification-scorecard.json): machine-readable fidelity scorecard, eleven scheduled green certification runs, and the passed release gate.

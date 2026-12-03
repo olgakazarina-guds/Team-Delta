@@ -1,0 +1,4 @@
+# Security exceptions must include an owner, justification, and expiry.
+# See SECURITY.md for the review policy and
+# https://trivy.dev/docs/latest/configuration/filtering/#by-finding-ids for the format.
+vulnerabilities: []

@@ -73,6 +73,17 @@ jobs:
         run: docker build --pull --tag "lms-converter:${{ steps.tag.outputs.value }}" .
       - name: Verify release container runs as non-root
         run: test "$(docker run --rm --entrypoint id lms-converter:${{ steps.tag.outputs.value }} -u)" = "10001"
+      - name: Scan the release image for fixed HIGH and CRITICAL vulnerabilities
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          version: v0.77.0
+          image-ref: lms-converter:${{ steps.tag.outputs.value }}
+          scanners: vuln
+          vuln-type: os,library
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          trivyignores: .trivyignore.yaml
       - name: Generate checksums
         run: sha256sum dist/*.whl dist/*.tar.gz dist/sbom.json > dist/SHA256SUMS
       - uses: actions/upload-artifact@v7.0.2

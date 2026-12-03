@@ -6,6 +6,14 @@ The format follows Keep a Changelog, and the project intends to use semantic ver
 
 ## Unreleased
 
+### Added
+
+- Blocking Trivy scans in CI and release workflows for fixed `HIGH` and `CRITICAL` container vulnerabilities, with an expiring exception policy in `.trivyignore.yaml`.
+
+### Changed
+
+- The runtime container image applies the current Debian bookworm security updates during the build.
+
 ## [0.1.0a2] - 2026-12-03
 
 ### Added
