@@ -18,7 +18,7 @@ and incident procedures, see [`OPERATOR_RUNBOOK.md`](OPERATOR_RUNBOOK.md).
 ## Build the image
 
 ```bash
-docker build --pull -t lms-converter:0.1.0a1 .
+docker build --pull -t lms-converter:0.1.0a2 .
 ```
 
 The base image is pinned by digest and runtime dependencies are installed from
@@ -62,7 +62,7 @@ docker run --rm \
   -e LMS_CONVERTER_ENV=development \
   -e LMS_CONVERTER_AUTH_MODE=none \
   -v lms-data:/app/data \
-  lms-converter:0.1.0a1
+  lms-converter:0.1.0a2
 ```
 
 This mode has no authentication. Never expose it beyond localhost.
@@ -75,7 +75,7 @@ The image defaults to the web UI. Override the command to run the CLI:
 docker run --rm \
   -v "$PWD:/work:ro" \
   -v lms-data:/app/data \
-  lms-converter:0.1.0a1 \
+  lms-converter:0.1.0a2 \
   lms-converter inspect /work/course.mbz --source moodle
 ```
 

@@ -71,7 +71,7 @@ docker run --rm \
   -e LMS_CONVERTER_ENV=development \
   -e LMS_CONVERTER_AUTH_MODE=none \
   -v lms-data:/app/data \
-  lms-converter:0.1.0a1
+  lms-converter:0.1.0a2
 ```
 
 This mode has no authentication. Never expose it beyond localhost.
