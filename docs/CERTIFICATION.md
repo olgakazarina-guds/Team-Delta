@@ -23,18 +23,21 @@ The current plan covers 57 import-checked features across two golden cases:
 Placeholder features are reported as `expected_gap`. Native and transformed
 features must pass their verifier; a missing or failed verifier fails the case.
 
-## Current manual certification results
+## Current scheduled certification results
 
-Two consecutive workflow-dispatched `all` runs passed at commit `8e993d3`:
+Eleven consecutive scheduled `all` runs passed at main commit `55a712b` between
+2026-11-22 and 2026-12-03. The underlying code was certified manually at
+`8e993d3`; the scheduled runs validate the merged main commit. Each run verified
+both targets; the latest two are shown below.
 
 | Run | Moodle | Open edX | Result |
 | --- | --- | --- | --- |
-| [44935886680](https://github.com/olgakazarina-guds/Team-Delta/actions/runs/44935886680) | 17/23 verified | 22/34 verified | passed |
-| [44937445755](https://github.com/olgakazarina-guds/Team-Delta/actions/runs/44937445755) | 17/23 verified | 22/34 verified | passed |
+| [47015110401](https://github.com/olgakazarina-guds/Team-Delta/actions/runs/47015110401) | 17/23 verified | 22/34 verified | passed |
+| [46740660980](https://github.com/olgakazarina-guds/Team-Delta/actions/runs/46740660980) | 17/23 verified | 22/34 verified | passed |
 
 Aggregate: 39 verified features (6 native, 33 transformed), 18 lost/expected
-gaps, and 0 failures. These manual runs certify the committed matrix but do not
-satisfy the scheduled release gate. The machine-readable scorecard is
+gaps, and 0 failures. The scheduled release gate is satisfied. The full run
+list is recorded in the machine-readable scorecard at
 [`docs/certification-scorecard.json`](certification-scorecard.json).
 
 ## Run flow
@@ -121,9 +124,9 @@ Exit codes are:
 - `2`: plan, configuration, or environment setup error.
 
 Expected gaps do not fail a case, but their count is included in the summary.
-Certification is eligible as a release gate only after two consecutive green
-scheduled `all` runs pass against the pinned patches. The two manual runs above
-certify the current matrix but do not satisfy that gate. The nightly schedule
+The release gate required two consecutive green scheduled `all` runs against the
+pinned patches; eleven consecutive runs have now passed. Any code, adapter, or
+pinned-patch change after `55a712b` requires new runs. The nightly schedule
 remains the ongoing regression monitor.
 
 ## Evidence and troubleshooting

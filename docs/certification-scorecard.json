@@ -2,12 +2,13 @@
   "schema_version": 1,
   "scorecard_version": 1,
   "generated_at": "2026-11-21T19:02:42Z",
-  "updated_at": "2026-11-22T01:51:58Z",
+  "updated_at": "2026-12-03T04:14:07Z",
   "matrix_version": 1,
-  "certification_commit": "8e993d3165232b94b361258db1d62055b5d8e7cc",
-  "status": "manual_certified",
-  "certification_type": "manual",
-  "release_gate": "pending_scheduled_runs",
+  "certification_commit": "55a712bd01b6f2273f7f074d0ba8756a6dc3ea89",
+  "manual_certification_commit": "8e993d3165232b94b361258db1d62055b5d8e7cc",
+  "status": "certified",
+  "certification_type": "scheduled",
+  "release_gate": "passed",
   "count_definitions": {
     "preserved": "Native feature represented directly in the target format.",
     "transformed": "Feature converted into a different but functional target representation.",
@@ -71,7 +72,107 @@
       "openedx_verified": 22
     }
   ],
-  "scheduled_green_all_runs": [],
+  "scheduled_green_all_runs": [
+    {
+      "run_id": 47015110401,
+      "url": "https://github.com/olgakazarina-guds/Team-Delta/actions/runs/47015110401",
+      "created_at": "2026-12-03T01:52:22Z",
+      "trigger": "schedule",
+      "conclusion": "success",
+      "moodle_verified": 17,
+      "openedx_verified": 22
+    },
+    {
+      "run_id": 46740660980,
+      "url": "https://github.com/olgakazarina-guds/Team-Delta/actions/runs/46740660980",
+      "created_at": "2026-12-01T20:42:11Z",
+      "trigger": "schedule",
+      "conclusion": "success",
+      "moodle_verified": 17,
+      "openedx_verified": 22
+    },
+    {
+      "run_id": 46426049277,
+      "url": "https://github.com/olgakazarina-guds/Team-Delta/actions/runs/46426049277",
+      "created_at": "2026-11-30T13:12:25Z",
+      "trigger": "schedule",
+      "conclusion": "success",
+      "moodle_verified": 17,
+      "openedx_verified": 22
+    },
+    {
+      "run_id": 46258501198,
+      "url": "https://github.com/olgakazarina-guds/Team-Delta/actions/runs/46258501198",
+      "created_at": "2026-11-29T11:41:41Z",
+      "trigger": "schedule",
+      "conclusion": "success",
+      "moodle_verified": 17,
+      "openedx_verified": 22
+    },
+    {
+      "run_id": 46140106016,
+      "url": "https://github.com/olgakazarina-guds/Team-Delta/actions/runs/46140106016",
+      "created_at": "2026-11-28T11:29:20Z",
+      "trigger": "schedule",
+      "conclusion": "success",
+      "moodle_verified": 17,
+      "openedx_verified": 22
+    },
+    {
+      "run_id": 45994298563,
+      "url": "https://github.com/olgakazarina-guds/Team-Delta/actions/runs/45994298563",
+      "created_at": "2026-11-27T11:54:42Z",
+      "trigger": "schedule",
+      "conclusion": "success",
+      "moodle_verified": 17,
+      "openedx_verified": 22
+    },
+    {
+      "run_id": 45816259170,
+      "url": "https://github.com/olgakazarina-guds/Team-Delta/actions/runs/45816259170",
+      "created_at": "2026-11-26T12:04:28Z",
+      "trigger": "schedule",
+      "conclusion": "success",
+      "moodle_verified": 17,
+      "openedx_verified": 22
+    },
+    {
+      "run_id": 45613176072,
+      "url": "https://github.com/olgakazarina-guds/Team-Delta/actions/runs/45613176072",
+      "created_at": "2026-11-25T12:22:44Z",
+      "trigger": "schedule",
+      "conclusion": "success",
+      "moodle_verified": 17,
+      "openedx_verified": 22
+    },
+    {
+      "run_id": 45403451010,
+      "url": "https://github.com/olgakazarina-guds/Team-Delta/actions/runs/45403451010",
+      "created_at": "2026-11-24T13:26:26Z",
+      "trigger": "schedule",
+      "conclusion": "success",
+      "moodle_verified": 17,
+      "openedx_verified": 22
+    },
+    {
+      "run_id": 45170443288,
+      "url": "https://github.com/olgakazarina-guds/Team-Delta/actions/runs/45170443288",
+      "created_at": "2026-11-23T12:01:44Z",
+      "trigger": "schedule",
+      "conclusion": "success",
+      "moodle_verified": 17,
+      "openedx_verified": 22
+    },
+    {
+      "run_id": 45014791530,
+      "url": "https://github.com/olgakazarina-guds/Team-Delta/actions/runs/45014791530",
+      "created_at": "2026-11-22T10:55:49Z",
+      "trigger": "schedule",
+      "conclusion": "success",
+      "moodle_verified": 17,
+      "openedx_verified": 22
+    }
+  ],
   "evidence": {
     "workflow": ".github/workflows/lms-certification.yml",
     "report_schema_version": 2,

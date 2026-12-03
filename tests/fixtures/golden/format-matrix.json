@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "matrix_version": 1,
-  "status": "manual_certified",
-  "certification_type": "manual",
-  "release_gate": "pending_scheduled_runs",
-  "updated": "2026-11-22",
+  "status": "certified",
+  "certification_type": "scheduled",
+  "release_gate": "passed",
+  "updated": "2026-12-03",
   "certification_targets": {
     "moodle": {
       "release": "5.3 LTS",
@@ -47,7 +47,7 @@
     }
   },
   "known_gaps": [
-    "Manual certification is green for the committed matrix; two consecutive scheduled nightly runs are still required for the release gate.",
+    "Scheduled certification is green for the committed matrix at 55a712b; any feature, adapter, or pinned-patch change requires new runs.",
     "Some transformed features are certified by presence or count checks rather than full content comparison; asset and SCORM checks compare bytes.",
     "Open edX images are version-pinned through Tutor but are not recorded by digest in the scorecard.",
     "LTI launch data and raw fragments are not emitted to target exports.",
