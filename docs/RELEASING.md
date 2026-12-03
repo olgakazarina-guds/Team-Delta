@@ -43,6 +43,7 @@ publish to PyPI. Every release is built from a tag that points to a commit on
    - the wheel, source distribution, CycloneDX SBOM, and `SHA256SUMS` are attached;
    - release notes match the changelog section;
    - pre-release flags are correct;
+   - the image vulnerability scan passes;
    - the wheel installs and the CLI smoke test passes.
 9. Install the published wheel once and run `lms-converter --version`.
 
@@ -69,6 +70,9 @@ installs the wheel, and uploads workflow artifacts.
   test.
 - A CycloneDX SBOM is generated and validated for the production dependency set.
 - The hardened container image builds and runs as a non-root user.
+- Trivy scans the image and blocks fixed `HIGH` or `CRITICAL` vulnerabilities in
+  OS packages and language libraries. Exceptions require an expiry in
+  `.trivyignore.yaml`; see [`SECURITY.md`](../SECURITY.md).
 - Checksums are generated for every published artifact, including the SBOM.
 
 ## Rollback

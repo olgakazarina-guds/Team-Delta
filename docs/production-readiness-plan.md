@@ -4,7 +4,7 @@
 
 | Field | Value |
 | --- | --- |
-| Document version | 2.5 |
+| Document version | 2.6 |
 | Status | Draft for approval |
 | Date | 2026-12-03 |
 | Owner | Team Delta |
@@ -32,10 +32,10 @@ Status as of 2026-12-03.
 | --- | --- | --- | --- |
 | Repository hygiene | Complete | Generated course exports are untracked; dead modules removed; repository policies added in `400850c`, `64e4127`, and `bcb4da4` | Decide whether historical generated data requires a git history rewrite |
 | Packaging and configuration | Complete | `uv build` succeeds; clean-venv wheel install works; `lms-converter --version` works outside the repository; centralized `Settings` added in `5729227`; tag-driven release workflow with version/changelog checks, release artifacts, checksums, and CI artifact retention added in `.github/workflows/release.yml`, `scripts/check_release.py`, and `docs/RELEASING.md` | — |
-| Security and input controls | Complete | Committed in `235b2f5`; bounded uploads, archive and XML limits, output containment, production auth, owner-scoped jobs, and sanitized UI errors; PR-11 adds a digest-pinned non-root container, hash-locked runtime dependencies, SBOM generation, and CI container smoke checks | Add image vulnerability scanning |
+| Security and input controls | Complete | Committed in `235b2f5`; bounded uploads, archive and XML limits, output containment, production auth, owner-scoped jobs, and sanitized UI errors; PR-11 adds a digest-pinned non-root container, hash-locked runtime dependencies, SBOM generation, CI container smoke checks, and blocking Trivy scans with expiring exceptions | — |
 | Persistence | Complete | SQLite job records, lifecycle states, owner field, and `PRAGMA user_version` schema migrations exist; PR-05 removed DDL from repository reads; PR-06 adds configurable retention cleanup with dry-run mode; PR-10 adds a backup/restore integration drill | — |
 | Migration fidelity | Complete | Canonical model, Moodle/Open edX adapters, validation notes, JSON/HTML reports, and the synthetic golden corpus exist; the certified format matrix and `docs/certification-scorecard.json` publish 39 verified features, 33 transformed plus 6 native, and 18 lost/expected gaps | — |
-| Testing and CI | Complete | First clean-checkout CI run passed all jobs at `15ddef5` (quality, tests on 3.12 and 3.13, package build/install/smoke); the full test suite with an 80% coverage floor is enforced; ruff, mypy, bandit, and pip-audit gates run in CI; PR-11 adds container build, non-root, CLI smoke, web health, and SBOM generation/validation checks; PR-10 adds the backup/restore drill and the format-matrix checks extend the golden suite | Add nightly performance and fuzz layers |
+| Testing and CI | Complete | First clean-checkout CI run passed all jobs at `15ddef5` (quality, tests on 3.12 and 3.13, package build/install/smoke); the full test suite with an 80% coverage floor is enforced; ruff, mypy, bandit, and pip-audit gates run in CI; PR-11 adds container build, non-root, CLI smoke, web health, SBOM generation/validation, and image vulnerability scan checks; PR-10 adds the backup/restore drill and the format-matrix checks extend the golden suite | Add nightly performance and fuzz layers |
 | Operations | Partial | PR-11 adds a hardened Dockerfile, Compose deployment, health checks, resource limits, log rotation, and a deployment guide; PR-10 adds backup, restore, rollback, retention, and incident procedures plus an automated recovery drill | Add metrics and alerting; schedule and verify production backups |
 | Documentation | Complete | README, security policy, contribution guide, changelog, license, release checklist, container deployment guide, architecture reference, operator runbook, format matrix, certification guide, and machine-readable certification scorecard exist | — |
 | Real-LMS certification | Complete | Moodle 5.3.1 and Open edX Verawood.2 environments import and re-export generated packages; eleven consecutive scheduled `all` runs passed at `55a712b` between 2026-11-22 and 2026-12-03, verifying 17/23 Moodle and 22/34 Open edX features with 18 lost/expected gaps | — |
@@ -180,7 +180,7 @@ Implemented in `.github/workflows/ci.yml` for gates 1-11; gate 12 runs in `.gith
 7. Build wheel and source distribution
 8. Install the wheel in a clean virtual environment
 9. Generate and validate a CycloneDX SBOM for production dependencies
-10. Build the hardened container; verify non-root execution, CLI smoke, and web health
+10. Build the hardened container; scan it for fixed `HIGH`/`CRITICAL` OS and library vulnerabilities; verify non-root execution, CLI smoke, and web health
 11. Smoke-test the CLI and one fixture migration
 12. Run nightly LMS certification after PR-08 is complete
 
@@ -194,7 +194,7 @@ A release is approved only when:
 - Existing databases migrate without data loss.
 - Backup and restore have been exercised.
 - The supported feature matrix passes two consecutive scheduled nightly LMS `all` runs with no failures.
-- The container image builds, runs as non-root, and ships with an SBOM.
+- The container image builds, has no fixed `HIGH`/`CRITICAL` findings outside unexpired exceptions, runs as non-root, and ships with an SBOM.
 - README, changelog, security policy, and operator runbook match the release.
 - Project Lead, Tech Lead, QA, and Security/DevOps have signed off.
 
@@ -267,6 +267,7 @@ These initiatives are outside the production-readiness release. They should be p
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
+| 2.6 | 2026-12-03 | Team Delta | Added blocking container image vulnerability scanning with expiring exceptions and updated security and CI evidence |
 | 2.1 | 2026-11-19 | Team Delta | Added the architecture reference, operator runbook, and backup/restore drill; marked persistence complete and updated testing, operations, and documentation status |
 | 2.0 | 2026-11-11 | Team Delta | Rewrote as a controlled project plan; separated baseline, scope, WBS, milestones, RACI, RAID, gates, and decisions; moved long-term work to an appendix |
 | 1.0 | 2026-11-11 | Team Delta | Initial roadmap and workstream list |

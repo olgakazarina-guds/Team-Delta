@@ -131,8 +131,10 @@ docker compose ps
 curl --fail --silent --show-error http://127.0.0.1:8501/_stcore/health
 ```
 
-`--pull` does not change the pinned base digest; update the digest in the
-`Dockerfile` when applying base-image security updates.
+`--pull` does not change the pinned base digest. The runtime build applies the
+current Debian bookworm security updates; use a no-cache rebuild when you need
+to refresh those packages on an existing Docker host, and update the digest in
+the `Dockerfile` when the upstream base image is rebuilt.
 
 If a schema migration or release regression requires rollback, stop the
 service, restore the pre-upgrade volume snapshot, and start the previous image
@@ -150,9 +152,10 @@ uv run python scripts/validate_sbom.py dist/sbom.json
 
 CI validates and publishes the SBOM as an artifact, and the release workflow
 validates it before attaching it to the GitHub Release with the wheel, source
-distribution, and checksums. The SBOM
-covers Python dependencies; scan the pinned base image with your registry or
-container scanner for operating-system packages.
+distribution, and checksums. The SBOM covers Python dependencies. CI and release
+builds also run Trivy against the container image and block fixed `HIGH` or
+`CRITICAL` vulnerabilities in OS packages and language libraries. Exceptions are
+tracked with an expiry in `.trivyignore.yaml`; see [`SECURITY.md`](../SECURITY.md).
 
 ## Troubleshooting
 
