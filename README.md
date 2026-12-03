@@ -82,13 +82,13 @@ The hardened image runs the Streamlit UI as a non-root user with a read-only
 source tree and a single writable data volume:
 
 ```bash
-docker build --pull -t lms-converter:0.1.0a1 .
+docker build --pull -t lms-converter:0.1.0a2 .
 docker run --rm \
   -p 127.0.0.1:8501:8501 \
   -e LMS_CONVERTER_ENV=development \
   -e LMS_CONVERTER_AUTH_MODE=none \
   -v lms-data:/app/data \
-  lms-converter:0.1.0a1
+  lms-converter:0.1.0a2
 ```
 
 Development mode has no authentication and must remain bound to localhost. For

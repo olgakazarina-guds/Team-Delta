@@ -6,6 +6,8 @@ The format follows Keep a Changelog, and the project intends to use semantic ver
 
 ## Unreleased
 
+## [0.1.0a2] - 2026-12-03
+
 ### Added
 
 - Database schema versioning via `PRAGMA user_version`, one-time startup migrations for legacy databases, and repository reads that no longer execute DDL.
